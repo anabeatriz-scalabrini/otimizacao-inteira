@@ -1,0 +1,22 @@
+{
+  "instancia": "inst_c15_n2_s64",
+  "formulacao": "ri",
+  "gama": "box",
+  "n_cargas": 15,
+  "n_navios": 2,
+  "n_arcos": 394,
+  "arcos_removidos_preproc": 177,
+  "status": "INFEASIBLE",
+  "valor_fo": null,
+  "limite_dual": null,
+  "gap_pct": null,
+  "rotas": [],
+  "chegadas_nominais": {},
+  "chegadas_pior_caso": {},
+  "iteracoes_ri": 1,
+  "nos_bb": 0,
+  "cenarios_gerados": 1,
+  "cortes_gerados": 0,
+  "tempo_s": 0.0044,
+  "validado": null
+}

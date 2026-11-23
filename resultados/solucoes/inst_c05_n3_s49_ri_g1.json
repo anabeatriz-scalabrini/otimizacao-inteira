@@ -1,0 +1,55 @@
+{
+  "instancia": "inst_c05_n3_s49",
+  "formulacao": "ri",
+  "gama": 1,
+  "n_cargas": 5,
+  "n_navios": 3,
+  "n_arcos": 75,
+  "arcos_removidos_preproc": 29,
+  "status": "OPTIMAL",
+  "valor_fo": 1480.135,
+  "limite_dual": 1480.135,
+  "gap_pct": 0.0,
+  "rotas": [
+    {
+      "navio": 0,
+      "sequencia": []
+    },
+    {
+      "navio": 1,
+      "sequencia": [
+        3,
+        4,
+        1
+      ]
+    },
+    {
+      "navio": 2,
+      "sequencia": [
+        5,
+        2
+      ]
+    }
+  ],
+  "chegadas_nominais": {
+    "3": 6.304,
+    "4": 18.247,
+    "1": 38.677,
+    "5": 6.225,
+    "2": 19.73
+  },
+  "chegadas_pior_caso": {
+    "3": 7.429,
+    "4": 18.247,
+    "1": 38.677,
+    "5": 7.43,
+    "2": 21.861
+  },
+  "iteracoes_ri": 1,
+  "nos_bb": 1,
+  "cenarios_gerados": 1,
+  "cortes_gerados": 0,
+  "tempo_s": 0.0065,
+  "validado": true,
+  "erros_validacao": []
+}

@@ -53,22 +53,37 @@ Otimização Inteira/
 ├── README.md                  # Documentação principal do projeto
 ├── .gitignore                 # Arquivos ignorados pelo Git (venv, logs de solvers, etc.)
 │
+├── requirements.txt           # Dependências (matplotlib, gurobipy 13, python-dotenv)
+├── .env                       # Licença do Gurobi (NÃO versionado)
+│
 ├── gerar_instancias.py        # Gerador sintético de instâncias do problema
 ├── visualizar_instancia.py    # Visualizador de mapas de rotas e janelas de tempo
+├── robusto_comum.py           # PD da Prop. 10, pré-processamento, contagem de cenários
+├── solver_robusto.py          # Formulações (T-RI) e (T-PI) de Agra et al. (2013)
+├── validar_solucao.py         # Validador independente (enumeração exaustiva + força bruta)
+├── rodar_experimentos.py      # Bateria instâncias × Γ × formulações + verificações cruzadas
+├── tabelas_artigo.py          # Análogos das Tabelas 1–5 do artigo
 │
 ├── specs/                     # Especificações funcionais e modelos matemáticos
 │   ├── TEMPLATE.md            # Modelo padrão para novas especificações
-│   └── 001-vrptw-robusto...   # Formalização do problema e instâncias base
+│   ├── 001-vrptw-robusto...   # Formalização do problema e instâncias base
+│   └── 002-solver-robusto...  # Formulações (T-RI)/(T-PI) e plano de experimentos
 │
 ├── skills/                    # Módulo de habilidades e boas práticas de modelagem
 │   ├── modelagem-otimizacao/  # Rigor notacional, conjuntos e Big-M justo
 │   ├── validacao-solucao/     # Checagem independente de restrições e pior caso Γ
 │   └── benchmark-experimentos/# Métricas de CPU, Gap, limites duais e logs
 │
-└── dados/                     # Instâncias de teste geradas e gráficos
-    ├── resumo.csv             # Tabela com métricas consolidadas das instâncias
-    ├── inst_*.json            # Arquivos de instâncias em JSON
-    └── figuras/               # Gráficos com mapas de rotas e janelas de tempo
+├── dados/                     # Instâncias de teste geradas e gráficos
+│   ├── resumo.csv             # Tabela com métricas consolidadas das instâncias
+│   ├── inst_*.json            # Arquivos de instâncias em JSON
+│   └── figuras/               # Gráficos com mapas de rotas e janelas de tempo
+│
+└── resultados/                # Saídas dos experimentos (SPEC-002)
+    ├── solucoes/*.json        # Uma solução por (instância, formulação, Γ)
+    ├── experimentos.csv       # Métricas consolidadas
+    ├── verificacoes.md        # Validador, RI × PI, monotonicidade e força bruta
+    └── tabelas.md             # Tabelas 1–5 reproduzidas
 ```
 
 ---
@@ -88,9 +103,19 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-Instale as dependências visuais:
+Instale as dependências:
 ```powershell
-pip install matplotlib
+pip install -r requirements.txt
+```
+
+Configure a licença do Gurobi num arquivo `.env` na raiz (já está no `.gitignore`):
+```env
+# Opção A: arquivo de licença local
+GRB_LICENSE_FILE=C:/caminho/para/gurobi.lic
+# Opção B: licença WLS
+# WLSACCESSID=...
+# WLSSECRET=...
+# LICENSEID=...
 ```
 
 ### 3. Gerar Novas Instâncias
@@ -111,6 +136,30 @@ python visualizar_instancia.py dados/inst_c08_n2_s42.json --gama 2 --mostrar
 
 # Gerar imagens para todas as instâncias da pasta:
 python visualizar_instancia.py dados/
+```
+
+### 5. Resolver o VRPTW Robusto (SPEC-002)
+Duas formulações de Agra et al. (2013): **(T-RI)**, com geração de cenários, e **(T-PI)**, branch-and-cut com desigualdades de caminho:
+```powershell
+# Uma instância, Γ = 2, formulação RI, salvando a solução:
+python solver_robusto.py dados/inst_c05_n1_s42.json --gama 2 --formulacao ri --saida sol.json
+
+# Conjunto Box (todos os arcos podem atrasar), formulação PI com torneio:
+python solver_robusto.py dados/inst_c05_n1_s42.json --box --formulacao pi --torneio
+
+# Validar a solução de forma independente:
+python validar_solucao.py dados/inst_c05_n1_s42.json sol.json
+```
+
+### 6. Reproduzir os Experimentos do Artigo
+```powershell
+# Bateria completa: 28 instâncias × Γ ∈ {0,1,2,3,box} × {RI, PI} (retoma execuções já feitas)
+python rodar_experimentos.py
+# Só as instâncias de 5 cargas:
+python rodar_experimentos.py --cargas 5
+
+# Gerar as Tabelas 1–5 em resultados/tabelas.md:
+python tabelas_artigo.py
 ```
 
 ---

@@ -1,0 +1,25 @@
+{
+  "instancia": "inst_c10_n1_s52",
+  "formulacao": "pi",
+  "gama": "box",
+  "n_cargas": 10,
+  "n_navios": 1,
+  "n_arcos": 111,
+  "arcos_removidos_preproc": 45,
+  "status": "INFEASIBLE",
+  "valor_fo": null,
+  "limite_dual": null,
+  "gap_pct": null,
+  "rotas": [],
+  "chegadas_nominais": {},
+  "chegadas_pior_caso": {},
+  "iteracoes_ri": 0,
+  "nos_bb": 0,
+  "cenarios_gerados": 0,
+  "cortes_gerados": 1,
+  "torneio": {
+    "0": false
+  },
+  "tempo_s": 0.0032,
+  "validado": null
+}

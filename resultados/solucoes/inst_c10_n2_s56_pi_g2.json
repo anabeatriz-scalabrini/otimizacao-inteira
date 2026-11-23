@@ -1,0 +1,70 @@
+{
+  "instancia": "inst_c10_n2_s56",
+  "formulacao": "pi",
+  "gama": 2,
+  "n_cargas": 10,
+  "n_navios": 2,
+  "n_arcos": 148,
+  "arcos_removidos_preproc": 63,
+  "status": "OPTIMAL",
+  "valor_fo": 3944.718,
+  "limite_dual": 3944.718,
+  "gap_pct": 0.0,
+  "rotas": [
+    {
+      "navio": 0,
+      "sequencia": [
+        3,
+        4,
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "navio": 1,
+      "sequencia": [
+        1,
+        8,
+        9,
+        7,
+        2
+      ]
+    }
+  ],
+  "chegadas_nominais": {
+    "3": 3.484,
+    "4": 19.07,
+    "5": 31.393,
+    "6": 46.625,
+    "10": 56.614,
+    "1": 7.168,
+    "8": 18.823,
+    "9": 37.401,
+    "7": 49.463,
+    "2": 58.282
+  },
+  "chegadas_pior_caso": {
+    "3": 4.994,
+    "4": 24.978,
+    "5": 39.522,
+    "6": 56.337,
+    "10": 66.326,
+    "1": 8.619,
+    "8": 23.172,
+    "9": 45.777,
+    "7": 57.839,
+    "2": 66.658
+  },
+  "iteracoes_ri": 0,
+  "nos_bb": 0,
+  "cenarios_gerados": 0,
+  "cortes_gerados": 0,
+  "torneio": {
+    "0": false,
+    "1": false
+  },
+  "tempo_s": 0.007,
+  "validado": true,
+  "erros_validacao": []
+}

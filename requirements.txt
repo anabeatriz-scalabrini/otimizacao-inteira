@@ -1,0 +1,4 @@
+matplotlib
+# A licença acadêmica atual é da versão 13 do Gurobi
+gurobipy>=13,<14
+python-dotenv

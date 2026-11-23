@@ -21,8 +21,10 @@ Thumbs.db
 ehthumbs.db
 [Dd]esktop.ini
 
-# Variáveis de ambiente e segredos
+# Variáveis de ambiente, segredos e licenças
 .env
+gurobi.lic
+GRB_LICENSE_FILE
 
 # Logs e saídas típicas de Solvers de Otimização (Gurobi, CPLEX, etc.)
 *.log
@@ -30,4 +32,6 @@ gurobi.log
 *.sol
 *.lp
 *.mps
+*.mst
 *.ilp
+*.prm
