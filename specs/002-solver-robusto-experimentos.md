@@ -1,6 +1,6 @@
 # SPEC-002: Reprodução dos Experimentos de Agra et al. (2013) — Formulações (T-RI) e (T-PI)
 
-> **Status:** ✅ APROVAÇÃO 1 CONCEDIDA — 🛑 AGUARDANDO APROVAÇÃO 2 (IMPLEMENTAÇÃO) — revisão 2
+> **Status:** ✅ CONCLUÍDA — Aprovação 1 (18/11/2026) e Aprovação 2 (23/11/2026) — revisão 2
 
 ---
 
@@ -281,4 +281,4 @@ Ajustes feitos durante a implementação, sem alterar o modelo:
 | Etapa | Responsável | Status | Data |
 |:------|:------------|:-------|:-----|
 | **Aprovação 1: Documental (Spec & Modelo)** | Aluna (Ana Beatriz) | `Aprovado` | 18/11/2026 |
-| **Aprovação 2: Implementação (Código & Resultados)** | Aluna (Ana Beatriz) | `Pendente` | — |
+| **Aprovação 2: Implementação (Código & Resultados)** | Aluna (Ana Beatriz) | `Aprovado` | 23/11/2026 |
