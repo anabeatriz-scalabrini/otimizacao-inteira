@@ -63,11 +63,17 @@ Otimização Inteira/
 ├── validar_solucao.py         # Validador independente (enumeração exaustiva + força bruta)
 ├── rodar_experimentos.py      # Bateria instâncias × Γ × formulações + verificações cruzadas
 ├── tabelas_artigo.py          # Análogos das Tabelas 1–5 do artigo
+├── comparar_artigo.py         # Comparação com os números do artigo + figuras (SPEC-003)
+│
+├── referencia/                # Dados do artigo (SPEC-003)
+│   ├── agra2013.json          # Transcrição das Tabelas 1–5 e da ilustração da §5.3
+│   └── discussao.md           # Texto da discussão incluído em comparacao.md
 │
 ├── specs/                     # Especificações funcionais e modelos matemáticos
 │   ├── TEMPLATE.md            # Modelo padrão para novas especificações
 │   ├── 001-vrptw-robusto...   # Formalização do problema e instâncias base
-│   └── 002-solver-robusto...  # Formulações (T-RI)/(T-PI) e plano de experimentos
+│   ├── 002-solver-robusto...  # Formulações (T-RI)/(T-PI) e plano de experimentos
+│   └── 003-comparacao-art...  # Comparação com o artigo e figuras dos resultados
 │
 ├── skills/                    # Módulo de habilidades e boas práticas de modelagem
 │   ├── modelagem-otimizacao/  # Rigor notacional, conjuntos e Big-M justo
@@ -83,7 +89,9 @@ Otimização Inteira/
     ├── solucoes/*.json        # Uma solução por (instância, formulação, Γ)
     ├── experimentos.csv       # Métricas consolidadas
     ├── verificacoes.md        # Validador, RI × PI, monotonicidade e força bruta
-    └── tabelas.md             # Tabelas 1–5 reproduzidas
+    ├── tabelas.md             # Tabelas 1–5 reproduzidas
+    ├── comparacao.md          # Nosso × artigo, hipóteses H1–H6 e discussão (SPEC-003)
+    └── figuras/               # F1–F5: proteção, tempos, cenários/cortes, redução, rotas
 ```
 
 ---
@@ -160,6 +168,15 @@ python rodar_experimentos.py --cargas 5
 
 # Gerar as Tabelas 1–5 em resultados/tabelas.md:
 python tabelas_artigo.py
+```
+
+### 7. Comparar com o Artigo e Gerar as Figuras
+Lê `resultados/experimentos.csv` e a transcrição `referencia/agra2013.json`, confere a transcrição e a consistência com `tabelas.md`, avalia as hipóteses H1–H6 do artigo e gera as figuras:
+```powershell
+# resultados/comparacao.md + resultados/figuras/f1..f5*.png
+python comparar_artigo.py
+# Só o markdown:
+python comparar_artigo.py --sem-figuras
 ```
 
 ---
