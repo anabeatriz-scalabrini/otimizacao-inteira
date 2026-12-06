@@ -65,6 +65,11 @@ Otimização Inteira/
 ├── tabelas_artigo.py          # Análogos das Tabelas 1–5 do artigo
 ├── comparar_artigo.py         # Comparação com os números do artigo + figuras (SPEC-003)
 │
+├── apresentacao/              # Slides Beamer de 15 min (SPEC-004)
+│   ├── main.tex               # Slides (tema metropolis, 16:9)
+│   ├── roteiro.md             # Fala sugerida e tempo por slide
+│   └── empacotar.py           # Confere o .tex e gera o .zip para o Overleaf
+│
 ├── referencia/                # Dados do artigo (SPEC-003)
 │   ├── agra2013.json          # Transcrição das Tabelas 1–5 e da ilustração da §5.3
 │   └── discussao.md           # Texto da discussão incluído em comparacao.md
@@ -73,7 +78,8 @@ Otimização Inteira/
 │   ├── TEMPLATE.md            # Modelo padrão para novas especificações
 │   ├── 001-vrptw-robusto...   # Formalização do problema e instâncias base
 │   ├── 002-solver-robusto...  # Formulações (T-RI)/(T-PI) e plano de experimentos
-│   └── 003-comparacao-art...  # Comparação com o artigo e figuras dos resultados
+│   ├── 003-comparacao-art...  # Comparação com o artigo e figuras dos resultados
+│   └── 004-apresentacao-...   # Apresentação de 15 minutos (Beamer)
 │
 ├── skills/                    # Módulo de habilidades e boas práticas de modelagem
 │   ├── modelagem-otimizacao/  # Rigor notacional, conjuntos e Big-M justo
@@ -179,7 +185,14 @@ python comparar_artigo.py
 python comparar_artigo.py --sem-figuras
 ```
 
+### 8. Gerar a Apresentação para o Overleaf
+Confere o `main.tex` (estrutura, figuras e números citados) e gera `apresentacao/apresentacao_overleaf.zip`:
+```powershell
+python apresentacao/empacotar.py
+```
+No Overleaf: **New Project → Upload Project**, escolha o `.zip` e compile com **pdfLaTeX**. A fala sugerida está em `apresentacao/roteiro.md`.
+
 ---
 
 ## 📚 Referência Bibliográfica
-* **Agra, A., Christiansen, M., Figueiredo, R., Hvattum, L. M., Lagergren, M., & Neves, R. (2013).** *The robust vehicle routing problem with time windows.* Computers & Operations Research, 40(3), 856–866.
+* **Agra, A., Christiansen, M., Figueiredo, R., Hvattum, L. M., Poss, M., & Requejo, C. (2013).** *The robust vehicle routing problem with time windows.* Computers & Operations Research, 40(3), 856–866.

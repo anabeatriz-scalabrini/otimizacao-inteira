@@ -35,3 +35,6 @@ gurobi.log
 *.mst
 *.ilp
 *.prm
+
+# Pacote da apresentação para o Overleaf (regenerado por apresentacao/empacotar.py)
+apresentacao/apresentacao_overleaf.zip
