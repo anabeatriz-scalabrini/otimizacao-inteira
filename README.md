@@ -2,6 +2,19 @@
 
 Repositório acadêmico de **Pesquisa Operacional e Otimização Inteira**, desenvolvido por **Ana Beatriz Scalabrini**. O projeto aborda o problema de roteamento de veículos com janelas de tempo e tempos de viagem incertos sob condições climáticas adversas na navegação industrial de cabotagem, inspirado na formulação de **Agra et al. (2013)** (*"The robust vehicle routing problem with time windows"*, *Computers & Operations Research*).
 
+## 📄 Entregáveis
+
+| O quê | Onde |
+|:--|:--|
+| **Relatório final** (PDF) | [`relatorio/relatorio_final.pdf`](relatorio/relatorio_final.pdf) |
+| Fonte LaTeX do relatório | [`relatorio/main.tex`](relatorio/main.tex), com os apêndices gerados em [`relatorio/gerado/`](relatorio/gerado/) |
+| Apresentação (Beamer, 15 min) | [`apresentacao/main.tex`](apresentacao/main.tex) e [`apresentacao/roteiro.md`](apresentacao/roteiro.md) |
+| Resultados e comparação com o artigo | [`resultados/comparacao.md`](resultados/comparacao.md), [`resultados/tabelas.md`](resultados/tabelas.md), [`resultados/verificacoes.md`](resultados/verificacoes.md) |
+
+**Em resumo:** implementamos as formulações (T-RI), com geração de cenários, e (T-PI), *branch-and-cut* com desigualdades de caminho, do artigo, usando o Gurobi 13. Rodamos 28 instâncias sintéticas com Γ ∈ {0, 1, 2, 3} e o conjunto Box, nas duas formulações (280 execuções). Todas as soluções passaram por um validador independente, e as duas formulações deram o mesmo resultado em todos os casos. Das seis conclusões do artigo, quatro se confirmaram; as duas divergências estão explicadas no relatório (Seção 4).
+
+Para reproduzir tudo do zero, veja [Reproduzir todos os resultados](#-reproduzir-todos-os-resultados).
+
 ---
 
 ## 🎯 Metodologia: Spec-Driven Development (SDD)
@@ -65,6 +78,14 @@ Otimização Inteira/
 ├── tabelas_artigo.py          # Análogos das Tabelas 1–5 do artigo
 ├── comparar_artigo.py         # Comparação com os números do artigo + figuras (SPEC-003)
 │
+├── relatorio/                 # Relatório final na estrutura pedida pelo professor (SPEC-005)
+│   ├── main.tex               # Texto (A4, Times 11): seções 1–6, Bibliografia, Apêndices A–C
+│   ├── referencias.bib        # Bibliografia (natbib, autor-ano), com as fontes web
+│   ├── gerar_apendices.py     # Gera as tabelas e listagens dos apêndices a partir dos resultados
+│   ├── gerado/                # Saída de gerar_apendices.py (incluída com \input)
+│   ├── empacotar.py           # Confere o .tex/.bib/números e gera o .zip para o Overleaf
+│   └── relatorio_final.pdf    # PDF compilado no Overleaf
+│
 ├── apresentacao/              # Slides Beamer de 15 min (SPEC-004)
 │   ├── main.tex               # Slides (tema metropolis, 16:9)
 │   ├── roteiro.md             # Fala sugerida e tempo por slide
@@ -79,7 +100,8 @@ Otimização Inteira/
 │   ├── 001-vrptw-robusto...   # Formalização do problema e instâncias base
 │   ├── 002-solver-robusto...  # Formulações (T-RI)/(T-PI) e plano de experimentos
 │   ├── 003-comparacao-art...  # Comparação com o artigo e figuras dos resultados
-│   └── 004-apresentacao-...   # Apresentação de 15 minutos (Beamer)
+│   ├── 004-apresentacao-...   # Apresentação de 15 minutos (Beamer)
+│   └── 005-relatorio-final.md # Relatório final (estrutura do professor)
 │
 ├── skills/                    # Módulo de habilidades e boas práticas de modelagem
 │   ├── modelagem-otimizacao/  # Rigor notacional, conjuntos e Big-M justo
@@ -191,6 +213,36 @@ Confere o `main.tex` (estrutura, figuras e números citados) e gera `apresentaca
 python apresentacao/empacotar.py
 ```
 No Overleaf: **New Project → Upload Project**, escolha o `.zip` e compile com **pdfLaTeX**. A fala sugerida está em `apresentacao/roteiro.md`.
+
+### 9. Gerar o Relatório Final
+Roda `relatorio/gerar_apendices.py` (tabelas dos apêndices a partir de `resultados/` e `dados/`), confere o `main.tex` (estrutura LaTeX, ordem das seções pedidas pelo professor, figuras, citações e números citados) e gera `relatorio/relatorio_overleaf.zip`:
+```powershell
+python relatorio/empacotar.py
+```
+No Overleaf, envie o `.zip` como na apresentação e compile com **pdfLaTeX** (o BibTeX roda automaticamente). Baixe o PDF e salve como `relatorio/relatorio_final.pdf`.
+
+---
+
+## 🔁 Reproduzir todos os resultados
+
+Da raiz do repositório, com o ambiente e a licença configurados (passo 2), nesta ordem:
+```powershell
+# 1. Instâncias (já versionadas em dados/; regerar dá os mesmos arquivos, pois as sementes são fixas)
+python gerar_instancias.py --cargas 5 10 15 --navios 1 2 3 --replicas 3 --saida dados
+python gerar_instancias.py --cargas 8 --navios 2
+python visualizar_instancia.py dados/
+
+# 2. Experimentos: 28 instâncias × 5 níveis × 2 formulações = 280 execuções + verificações
+python rodar_experimentos.py --refazer
+
+# 3. Tabelas, comparação com o artigo e figuras
+python tabelas_artigo.py
+python comparar_artigo.py
+
+# 4. Apêndices e pacote do relatório
+python relatorio/empacotar.py
+```
+Os valores ótimos e as inviabilidades se reproduzem. Os tempos mudam de uma máquina para outra, e o número de cenários e de cortes pode variar um pouco se a versão do Gurobi ou o hardware forem outros, porque o caminho do *branch-and-bound* muda.
 
 ---
 

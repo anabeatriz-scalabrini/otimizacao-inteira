@@ -140,7 +140,7 @@ As nossas instâncias são de 1,3 a 4 vezes menores que as do artigo. Por isso, 
   * o nosso grupo de 15 cargas é comparado com a Tabela 3 (\|N\| = 20, o grupo mais próximo);
   * as tendências por \|N\| são comparadas com a Tabela 4.
 * **Ressalva de tempo:**
-  * os nossos tempos ficam abaixo de 3 s e muitos estão na escala de milissegundos, onde o overhead do Gurobi domina;
+  * os nossos tempos médios ficam abaixo de 3 s (a execução mais longa levou 6,8 s), e muitos estão na escala de milissegundos, onde o overhead do Gurobi domina;
   * o hardware e o solver são diferentes dos do artigo.
 
   Por isso, não comparamos valores absolutos de tempo, só razões e tendências, como o quociente RI/PI e o crescimento com Γ.

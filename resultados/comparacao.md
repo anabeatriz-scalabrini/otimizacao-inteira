@@ -217,7 +217,7 @@ Em `resultados/figuras/`:
 
 ## Discussão
 
-**Escala.** As nossas instâncias são menores que as do artigo: 5 a 15 cargas contra 20 a 50. Por isso, todas as 280 execuções terminaram em menos de 3 s, e nenhuma chegou ao limite de tempo. A comparação vale para tendências, não para valores absolutos.
+**Escala.** As nossas instâncias são menores que as do artigo: 5 a 15 cargas contra 20 a 50. Por isso, as 280 execuções somaram cerca de 16 s, e nenhuma chegou ao limite de tempo. A mais longa levou 6,8 s (a (T-RI) com Γ = 3 na `inst_c15_n3_s66`), e todas as médias por grupo ficam abaixo de 3 s. A comparação vale para tendências, não para valores absolutos.
 
 **H1 — poucos cenários (confirma).** A (T-RI) precisou de 1 a 5 cenários em média. Com Γ = 2, isso equivale a uma fração de 4 × 10⁻³ a 1,5 × 10⁻⁴ dos cenários restantes após a dominância. A ordem de grandeza é a mesma do artigo: 2,4 × 10⁻⁴ na instância de 20 nós. A redução ext → diagonal → dominância (F4) também tem a mesma forma. No nosso grupo de 15 cargas e 3 navios, ela vai de ≈ 10¹³ para ≈ 2,5 × 10⁴, contra 2,85 × 10¹⁴ → 2,96 × 10⁴ no artigo. Como no artigo, o número de cenários gerados cresce com o tamanho da instância e com Γ.
 
