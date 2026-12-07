@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bateria de experimentos (SPEC-002 §8): instâncias × Γ × formulações.
+Bateria de experimentos: instâncias × Γ × formulações.
 
 Cada execução é salva em resultados/solucoes/<inst>_<form>_g<Γ>.json e
 validada pelo validador independente. Execuções já salvas são reaproveitadas
@@ -103,8 +103,8 @@ def valor(r):
 
 
 def verificar(pasta, linhas, max_cargas_fb=8):
-    """Validações cruzadas da SPEC-002 §7."""
-    rel = ["# Verificações cruzadas (SPEC-002 §7)", ""]
+    """Validações cruzadas das soluções."""
+    rel = ["# Verificações cruzadas", ""]
     problemas = 0
 
     invalidas = [r for r in linhas if r["validado"] is False]
@@ -174,7 +174,7 @@ def verificar(pasta, linhas, max_cargas_fb=8):
 
 
 def main():
-    p = argparse.ArgumentParser(description="Bateria de experimentos (SPEC-002)")
+    p = argparse.ArgumentParser(description="Bateria de experimentos")
     p.add_argument("--instancias", nargs="*")
     p.add_argument("--cargas", type=int, nargs="*", help="filtrar por nº de cargas")
     p.add_argument("--gamas", nargs="+", default=ORDEM_GAMA)

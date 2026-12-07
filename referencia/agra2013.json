@@ -1,6 +1,6 @@
 {
   "fonte": "Agra A, Christiansen M, Figueiredo R, Hvattum LM, Poss M, Requejo C. The robust vehicle routing problem with time windows. Computers & Operations Research 40 (2013) 856-866.",
-  "transcricao": "SPEC-003 §2; texto extraído com pdftotext -raw das pp. 864-865",
+  "transcricao": "texto extraído com pdftotext -raw das pp. 864-865",
   "protocolo": {
     "cargas": [
       20,

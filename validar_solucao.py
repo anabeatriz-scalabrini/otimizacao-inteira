@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Validador INDEPENDENTE de soluções do VRPTW robusto (SPEC-002 §7).
+Validador INDEPENDENTE de soluções do VRPTW robusto.
 
 Não importa nada do solver nem de robusto_comum: relê o JSON da instância e
 verifica a solução por ENUMERAÇÃO EXAUSTIVA dos cenários de atraso (método

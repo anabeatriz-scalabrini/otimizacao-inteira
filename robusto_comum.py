@@ -2,7 +2,7 @@
 """
 Utilidades comuns às formulações (T-RI) e (T-PI) de Agra et al. (2013).
 
-Conteúdo (SPEC-002, §2, §3.4 e §5):
+Conteúdo:
   - leitura da instância JSON gerada por gerar_instancias.py;
   - pré-processamento de arcos inviáveis;
   - programação dinâmica da Proposição 10 (pior chegada com até Γ atrasos),
@@ -63,7 +63,7 @@ def carregar_instancia(caminho):
 
 
 def preprocessar(inst, gama):
-    """Remove arcos (i, j), j != d, inviáveis por janela (SPEC-002 §5).
+    """Remove arcos (i, j), j != d, inviáveis por janela.
 
     Nominal: a_i + t̄ > b_j. Com Γ >= 1 (ou Box): a_i + t̄ + t̂ > b_j.
     Altera inst.arcos e retorna o número de arcos removidos.
@@ -137,7 +137,7 @@ def traceback_atrasos(nos, pd, ate):
 
 
 def menor_subcaminho_inviavel(inst, k, nos, gama, pd=None):
-    """Menor subcaminho inviável de um caminho inviável (SPEC-002 §4.3).
+    """Menor subcaminho inviável de um caminho inviável.
 
     l2 = 1º nó violado; l1 = maior índice tal que a PD iniciando em a_{i_l1}
     com orçamento Γ ainda é inviável. Retorna a lista de nós do subcaminho.
@@ -177,7 +177,7 @@ def chegadas(inst, k, nos, gama):
 
 
 def torneio_valido(inst, k):
-    """Condição suficiente (SPEC-002 §4.3) para validade dos cortes de torneio.
+    """Condição suficiente para validade dos cortes de torneio.
 
     (a) t̄_ih + t̄_hj >= t̄_ij  e  (b) t̄_ih + t̄_hj + max(t̂_ih, t̂_hj) >= t̄_ij + t̂_ij
     para toda tripla com os três arcos em A^k, i ∈ C ∪ {o}, h, j ∈ C.
@@ -202,7 +202,7 @@ def torneio_valido(inst, k):
 
 
 # --------------------------------------------------------------------------
-# Contagem de cenários (SPEC-002 §3.4)
+# Contagem de cenários
 # --------------------------------------------------------------------------
 
 def contagem_cenarios(inst, gama):

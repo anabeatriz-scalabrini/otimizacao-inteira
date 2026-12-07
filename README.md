@@ -10,7 +10,7 @@ Repositório acadêmico de **Pesquisa Operacional e Otimização Inteira**, dese
 
 ## Uso de ferramentas de IA
 
-O desenvolvimento contou com assistentes de IA generativa na escrita de código, especificações e texto. Foram definidos escopo e método, cada especificação passou por aprovação antes da implementação e ao final houve revisão do código, dos resultados e do texto. A correção não dependeu da IA: um validador independente confere todas as soluções (`validar_solucao.py`), e um script confere cada número do relatório com os arquivos de resultados (`relatorio/empacotar.py`).
+O desenvolvimento contou com assistentes de IA generativa na escrita de código, especificações e texto. Foram definidos escopo e método, cada especificação passou por aprovação antes da implementação e ao final houve revisão do código, dos resultados e do texto. A correção não dependeu da IA: um validador independente confere todas as soluções (`validar_solucao.py`), e os números do relatório foram conferidos com os arquivos de resultados antes da entrega.
 
 ---
 
@@ -31,24 +31,29 @@ Otimização Inteira/
 ├── validar_solucao.py         # Validador independente (enumeração exaustiva + força bruta)
 ├── rodar_experimentos.py      # Bateria instâncias × Γ × formulações + verificações cruzadas
 ├── tabelas_artigo.py          # Análogos das Tabelas 1–5 do artigo
-├── comparar_artigo.py         # Comparação com os números do artigo + figuras (SPEC-003)
+├── comparar_artigo.py         # Comparação com os números do artigo + figuras
 │
 ├── ferramentas-ia/            # Configuração dos assistentes de IA (não é necessária para rodar)
 │   ├── GEMINI.md              # Regras do projeto para os assistentes
 │   ├── AGENTS.md              # Resumo das regras, apontando para o GEMINI.md
-│   └── skills/                # Boas práticas: modelagem, validação e experimentos
+│   ├── skills/                # Boas práticas: modelagem, validação e experimentos
+│   └── specs/                 # Especificações de cada etapa, aprovadas antes da implementação
 │
 ├── dados/                     # Instâncias de teste geradas e gráficos
 │   ├── resumo.csv             # Tabela com métricas consolidadas das instâncias
 │   ├── inst_*.json            # Arquivos de instâncias em JSON
 │   └── figuras/               # Gráficos com mapas de rotas e janelas de tempo
 │
-└── resultados/                # Saídas dos experimentos (SPEC-002)
+├── referencia/                # Dados do artigo
+│   ├── agra2013.json          # Transcrição das Tabelas 1–5 de Agra et al. (2013)
+│   └── discussao.md           # Texto da discussão incluído em comparacao.md
+│
+└── resultados/                # Saídas dos experimentos
     ├── solucoes/*.json        # Uma solução por (instância, formulação, Γ)
     ├── experimentos.csv       # Métricas consolidadas
     ├── verificacoes.md        # Validador, RI × PI, monotonicidade e força bruta
     ├── tabelas.md             # Tabelas 1–5 reproduzidas
-    ├── comparacao.md          # Nosso × artigo, hipóteses H1–H6 e discussão (SPEC-003)
+    ├── comparacao.md          # Nosso × artigo, hipóteses H1–H6 e discussão
     └── figuras/               # F1–F5: proteção, tempos, cenários/cortes, redução, rotas
 ```
 ---

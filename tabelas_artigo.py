@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Gera os análogos das Tabelas 1–5 de Agra et al. (2013) a partir de
-resultados/experimentos.csv (SPEC-002 §8.2). Saída: resultados/tabelas.md.
+resultados/experimentos.csv. Saída: resultados/tabelas.md.
 
 Uso:
   python tabelas_artigo.py [--saida resultados] [--tempo 300]

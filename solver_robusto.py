@@ -13,8 +13,6 @@ Solver do VRPTW robusto — Agra et al. (2013), formulações (T-RI) e (T-PI).
 Uso:
   python solver_robusto.py dados/inst_c05_n1_s42.json --gama 2 --formulacao ri
   python solver_robusto.py dados/inst_c05_n1_s42.json --box --formulacao pi --torneio
-
-Especificação: specs/002-solver-robusto-experimentos.md
 """
 
 import argparse
@@ -244,7 +242,7 @@ def resolver_pi(inst, gama, env, tempo=300.0, threads=1, torneio=False):
 # --------------------------------------------------------------------------
 
 def finalizar(inst, m, x, gama, status, inicio, res, certificar):
-    """Monta o dicionário de saída (SPEC-002 §6.3).
+    """Monta o dicionário de saída.
 
     Na RI, um incumbente de mestre interrompido só é reportado se a PD o
     certificar como robusto (certificar=True). Na PI, toda solução inteira

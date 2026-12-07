@@ -1,6 +1,6 @@
 # Comparação com Agra et al. (2013)
 
-Gerado por `comparar_artigo.py` a partir de `resultados/experimentos.csv` e de `referencia/agra2013.json` (SPEC-003). A comparação é **qualitativa**: as nossas instâncias têm 5 a 15 cargas e as do artigo 20 a 50; o solver e o hardware também são outros (SPEC-003 §3).
+Gerado por `comparar_artigo.py` a partir de `resultados/experimentos.csv` e de `referencia/agra2013.json`. A comparação é **qualitativa**: as nossas instâncias têm 5 a 15 cargas e as do artigo 20 a 50; o solver e o hardware também são outros.
 
 Correspondência de níveis: Det = Γ 0; Low = Γ 1 (igual ao artigo); Mid = nosso Γ 2 (artigo: 3 a 6); High = nosso Γ 3 (artigo: 5 a 11); Box.
 

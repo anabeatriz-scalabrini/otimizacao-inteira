@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Compara os resultados da SPEC-002 com os publicados por Agra et al. (2013) e
-gera as figuras do relatório (SPEC-003).
+Compara os nossos resultados com os publicados por Agra et al. (2013) e
+gera as figuras do relatório.
 
 Entradas:  resultados/experimentos.csv, resultados/tabelas.md,
            resultados/solucoes/*.json, dados/inst_*.json,
@@ -12,8 +12,6 @@ Saídas:    resultados/comparacao.md e resultados/figuras/f1..f5*.png
 Uso:
   python comparar_artigo.py
   python comparar_artigo.py --sem-figuras
-
-Especificação: specs/003-comparacao-artigo-figuras.md
 """
 
 import argparse
@@ -68,7 +66,7 @@ def gmean_pct(razoes):
 
 
 # --------------------------------------------------------------------------
-# 1. Artigo: leitura e conferência das linhas "av" (SPEC-003 §2.8)
+# 1. Artigo: leitura e conferência das linhas "av"
 # --------------------------------------------------------------------------
 
 def ler_artigo(caminho):
@@ -183,7 +181,7 @@ def contagens_cenarios():
 
 
 # --------------------------------------------------------------------------
-# 3. Consistência interna com resultados/tabelas.md (SPEC-003 §7)
+# 3. Consistência interna com resultados/tabelas.md
 # --------------------------------------------------------------------------
 
 def tabelas_md(caminho):
@@ -241,7 +239,7 @@ def conferir_tabelas_md(nos, caminho):
 
 
 # --------------------------------------------------------------------------
-# 4. Hipóteses H1–H6 (SPEC-003 §4)
+# 4. Hipóteses H1–H6
 # --------------------------------------------------------------------------
 
 def hipoteses(nos, ref, cont):
@@ -390,9 +388,9 @@ def hipoteses(nos, ref, cont):
 def gerar_md(nos, ref, cont, av, H, problemas_md, saida):
     md = ["# Comparação com Agra et al. (2013)", "",
           "Gerado por `comparar_artigo.py` a partir de `resultados/experimentos.csv` e de "
-          "`referencia/agra2013.json` (SPEC-003). A comparação é **qualitativa**: as nossas "
+          "`referencia/agra2013.json`. A comparação é **qualitativa**: as nossas "
           "instâncias têm 5 a 15 cargas e as do artigo 20 a 50; o solver e o hardware também "
-          "são outros (SPEC-003 §3).", "",
+          "são outros.", "",
           "Correspondência de níveis: Det = Γ 0; Low = Γ 1 (igual ao artigo); "
           "Mid = nosso Γ 2 (artigo: 3 a 6); High = nosso Γ 3 (artigo: 5 a 11); Box.", ""]
 
@@ -738,7 +736,7 @@ def gerar_figuras(nos, ref, cont, pasta):
 # --------------------------------------------------------------------------
 
 def main():
-    p = argparse.ArgumentParser(description="Comparação com Agra et al. (2013) — SPEC-003")
+    p = argparse.ArgumentParser(description="Comparação com Agra et al. (2013)")
     p.add_argument("--resultados", default="resultados")
     p.add_argument("--referencia", default=os.path.join("referencia", "agra2013.json"))
     p.add_argument("--sem-figuras", action="store_true")

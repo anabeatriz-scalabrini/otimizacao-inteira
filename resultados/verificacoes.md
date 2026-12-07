@@ -1,4 +1,4 @@
-# Verificações cruzadas (SPEC-002 §7)
+# Verificações cruzadas
 
 ## Validador independente
 
