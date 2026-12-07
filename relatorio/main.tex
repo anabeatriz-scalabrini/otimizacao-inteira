@@ -69,6 +69,8 @@ O núcleo das duas formulações é verificar se uma rota fixa é robusto-viáve
 \subsection{Descrição da abordagem adotada}
 Implementamos tudo em Python, com o Gurobi~13 \citep{gurobi}. Escrevemos um gerador de instâncias, a programação dinâmica, as duas formulações e um validador que não reutiliza o código do resolvedor. Diferentemente do artigo, a (T-PI) separa os cortes só em soluções inteiras e não usa as desigualdades de torneio de \citet{ascheuer2000}. Cada etapa foi especificada e aprovada antes de ser implementada (pasta \texttt{specs/} do repositório).
 
+\textbf{Uso de IA.} O desenvolvimento contou com assistentes de IA generativa na escrita de código, especificações e texto. A aluna definiu o escopo e o método, aprovou cada especificação antes da implementação e revisou o código, os resultados e o texto. A correção não depende da IA: um validador independente confere todas as soluções, e um script confere cada número deste relatório com os arquivos de resultados.
+
 % =====================================================================
 \section{Modelo}
 

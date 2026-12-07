@@ -6,8 +6,7 @@ Repositório acadêmico de **Pesquisa Operacional e Otimização Inteira**, dese
 
 | O quê | Onde |
 |:--|:--|
-| **Relatório final** (PDF) | [`relatorio/relatorio_final.pdf`](relatorio/relatorio_final.pdf) |
-| Fonte LaTeX do relatório | [`relatorio/main.tex`](relatorio/main.tex), com os apêndices gerados em [`relatorio/gerado/`](relatorio/gerado/) |
+| **Relatório final** (LaTeX) | [`relatorio/main.tex`](relatorio/main.tex), com os apêndices gerados em [`relatorio/gerado/`](relatorio/gerado/) |
 | Apresentação (Beamer, 15 min) | [`apresentacao/main.tex`](apresentacao/main.tex) e [`apresentacao/roteiro.md`](apresentacao/roteiro.md) |
 | Resultados e comparação com o artigo | [`resultados/comparacao.md`](resultados/comparacao.md), [`resultados/tabelas.md`](resultados/tabelas.md), [`resultados/verificacoes.md`](resultados/verificacoes.md) |
 
@@ -57,12 +56,18 @@ Mesmo sendo um projeto individual conduzido em branch única (`main`), nenhuma a
 
 ---
 
+## 🤖 Uso de ferramentas de IA
+
+O desenvolvimento contou com assistentes de IA generativa na escrita de código, especificações e texto. A aluna definiu o escopo e o método, aprovou cada especificação antes da implementação e revisou o código, os resultados e o texto. A correção não depende da IA: um validador independente confere todas as soluções (`validar_solucao.py`), e um script confere cada número do relatório com os arquivos de resultados (`relatorio/empacotar.py`).
+
+As regras dadas aos assistentes e os guias de boas práticas estão em [`ferramentas-ia/`](ferramentas-ia/). Os commits feitos com ajuda de um assistente trazem a linha `Co-Authored-By`.
+
+---
+
 ## 📂 Estrutura do Repositório
 
 ```text
 Otimização Inteira/
-├── GEMINI.md                  # Regras de projeto, diretrizes da IA e boas práticas
-├── AGENTS.md                  # Padrões para agentes e assistentes de código
 ├── README.md                  # Documentação principal do projeto
 ├── .gitignore                 # Arquivos ignorados pelo Git (venv, logs de solvers, etc.)
 │
@@ -83,8 +88,7 @@ Otimização Inteira/
 │   ├── referencias.bib        # Bibliografia (natbib, autor-ano), com as fontes web
 │   ├── gerar_apendices.py     # Gera as tabelas e listagens dos apêndices a partir dos resultados
 │   ├── gerado/                # Saída de gerar_apendices.py (incluída com \input)
-│   ├── empacotar.py           # Confere o .tex/.bib/números e gera o .zip para o Overleaf
-│   └── relatorio_final.pdf    # PDF compilado no Overleaf
+│   └── empacotar.py           # Confere o .tex/.bib/números e gera o .zip para o Overleaf
 │
 ├── apresentacao/              # Slides Beamer de 15 min (SPEC-004)
 │   ├── main.tex               # Slides (tema metropolis, 16:9)
@@ -101,12 +105,13 @@ Otimização Inteira/
 │   ├── 002-solver-robusto...  # Formulações (T-RI)/(T-PI) e plano de experimentos
 │   ├── 003-comparacao-art...  # Comparação com o artigo e figuras dos resultados
 │   ├── 004-apresentacao-...   # Apresentação de 15 minutos (Beamer)
-│   └── 005-relatorio-final.md # Relatório final (estrutura do professor)
+│   ├── 005-relatorio-final.md # Relatório final (estrutura do professor)
+│   └── 006-declaracao-ia...   # Declaração do uso de IA e organização da raiz
 │
-├── skills/                    # Módulo de habilidades e boas práticas de modelagem
-│   ├── modelagem-otimizacao/  # Rigor notacional, conjuntos e Big-M justo
-│   ├── validacao-solucao/     # Checagem independente de restrições e pior caso Γ
-│   └── benchmark-experimentos/# Métricas de CPU, Gap, limites duais e logs
+├── ferramentas-ia/            # Configuração dos assistentes de IA (não é necessária para rodar)
+│   ├── GEMINI.md              # Regras do projeto para os assistentes
+│   ├── AGENTS.md              # Resumo das regras, apontando para o GEMINI.md
+│   └── skills/                # Boas práticas: modelagem, validação e experimentos
 │
 ├── dados/                     # Instâncias de teste geradas e gráficos
 │   ├── resumo.csv             # Tabela com métricas consolidadas das instâncias
@@ -219,7 +224,7 @@ Roda `relatorio/gerar_apendices.py` (tabelas dos apêndices a partir de `resulta
 ```powershell
 python relatorio/empacotar.py
 ```
-No Overleaf, envie o `.zip` como na apresentação e compile com **pdfLaTeX** (o BibTeX roda automaticamente). Baixe o PDF e salve como `relatorio/relatorio_final.pdf`.
+No Overleaf, envie o `.zip` como na apresentação e compile com **pdfLaTeX** (o BibTeX roda automaticamente).
 
 ---
 

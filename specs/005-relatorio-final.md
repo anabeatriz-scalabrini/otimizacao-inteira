@@ -97,7 +97,7 @@ Os dois aparecem na capa, junto com o título do relatório. *Confirmado pela al
 | `.gitignore` | editar | Trocar `artigo/artigo_overleaf.zip` por `relatorio/relatorio_overleaf.zip` |
 | `README.md` | editar | (i) seção de abertura dizendo o que o projeto é e onde está o relatório; (ii) o passo 9 passa a "Gerar o relatório final"; (iii) a árvore de pastas é atualizada; (iv) seção "Reproduzir todos os resultados", com a ordem dos comandos |
 
-**PDF no repositório (confirmado pela aluna em 07/12/2026):** depois de compilar, a aluna pode baixar o PDF do Overleaf e salvar como `relatorio/relatorio_final.pdf`. Assim o professor encontra o PDF direto no GitHub, e o README aponta para ele.
+**PDF:** ~~salvar no repositório como `relatorio/relatorio_final.pdf`~~. *Decisão da aluna em 07/12/2026: o PDF vai ao professor por e-mail e não entra no repositório; as menções a ele foram retiradas do README (registrado na SPEC-006).*
 
 ---
 
@@ -155,7 +155,7 @@ Os dois aparecem na capa, junto com o título do relatório. *Confirmado pela al
 
 **Pendente:**
 * ~~compilar no Overleaf~~ feito: a aluna compilou a revisão 3 e aprovou;
-* salvar o PDF baixado do Overleaf como `relatorio/relatorio_final.pdf` (o README aponta para ele);
+* ~~salvar o PDF no repositório~~: o PDF vai por e-mail (SPEC-006);
 * ~~revisão da aluna~~ feita;
 * commit feito com ordem da aluna; *push* só com nova ordem.
 
