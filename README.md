@@ -53,7 +53,7 @@ Otimização Inteira/
 ```
 ---
 
-## 🚀 Como Executar o Projeto
+## Como Executar o Projeto
 
 ### 1. Clonar e Acessar o Repositório
 ```bash
@@ -103,7 +103,7 @@ python visualizar_instancia.py dados/inst_c08_n2_s42.json --gama 2 --mostrar
 python visualizar_instancia.py dados/
 ```
 
-### 5. Resolver o VRPTW Robusto (SPEC-002)
+### 5. Resolver o VRPTW Robusto
 Duas formulações de Agra et al. (2013): **(T-RI)**, com geração de cenários, e **(T-PI)**, branch-and-cut com desigualdades de caminho:
 ```powershell
 # Uma instância, Γ = 2, formulação RI, salvando a solução:
@@ -138,7 +138,7 @@ python comparar_artigo.py --sem-figuras
 
 ---
 
-## 🔁 Reproduzir todos os resultados
+## Reproduzir todos os resultados
 
 Da raiz do repositório, com o ambiente e a licença configurados (passo 2), nesta ordem:
 ```powershell
@@ -158,5 +158,5 @@ Os valores ótimos e as inviabilidades se reproduzem. Os tempos mudam de uma má
 
 ---
 
-## 📚 Referência Bibliográfica
+## Referência Bibliográfica
 * **Agra, A., Christiansen, M., Figueiredo, R., Hvattum, L. M., Poss, M., & Requejo, C. (2013).** *The robust vehicle routing problem with time windows.* Computers & Operations Research, 40(3), 856–866.
