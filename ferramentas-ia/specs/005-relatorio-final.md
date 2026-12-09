@@ -8,15 +8,9 @@
 
 A **revisão 1** (Aprovação 1 em 06/12/2026) pedia um artigo em formato de congresso, com no máximo 12 páginas. Ela foi implementada, mas não chegou a ser compilada nem aprovada.
 
-Em 07/12/2026, a aluna trouxe a **estrutura pedida pelo professor** para o relatório final:
-
-> Título do artigo, autores · Nome do aluno · Definição do problema e objetivo · Fundamentos teóricos (teoria, aplicação, algoritmo, descrição da abordagem) · Modelo (parâmetros de entrada, variáveis…) · Resultados (tabelas, gráficos, imagens, listas, performance, limitações…) · Oportunidades para pesquisas futuras · Conclusões · Bibliografia · Apêndices (documentação, incluindo os códigos e fontes web; problemas-teste, dados e exemplos rodados; outros).
->
-> **Nota:** colocar o código-fonte numa conta do estudante no GitHub, indicar os links no relatório e incluir um arquivo *read me* com instruções e explicações.
-
 **O que muda em relação à revisão 1:**
-1. **Tipo e nome do documento.** Passa a ser um relatório final. A pasta `artigo/` (nunca commitada) foi renomeada para `relatorio/`, e esta spec, de `005-artigo-congresso.md` para `005-relatorio-final.md`.
-2. **Seções.** Seguem a ordem e os nomes do professor (§3).
+1. **Tipo e nome do documento.** Passa a ser um relatório final. A pasta `artigo/` (nunca commitada) foi renomeada para `relatorio/`, e esta spec, de `005-artigo.md` para `005-relatorio-final.md`.
+2. **Seções.** Seguem a ordem e os nomes (§3).
 3. **Limite de páginas.** O teto de 12 páginas sai. O corpo do relatório mira cerca de 15 páginas, e os apêndices ficam fora dessa conta. O plano B da revisão 1 deixa de existir.
 4. **Novos conteúdos:**
    * apêndice de documentação com o link do GitHub;
